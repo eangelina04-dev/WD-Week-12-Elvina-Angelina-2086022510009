@@ -1,17 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Home;
+use App\Models\Skill;
+use App\Models\Post;
+use App\Models\Project;
 
 Route::get('/', function () {
-    return view('home');
+    $gallery = Home::all();
+
+    return view('home', compact('gallery'));
 })->name('home');
 
 Route::get('/about', function () {
-    return view('about');
+    $skills = Skill::all();
+
+    return view('about', compact('skills'));
 })->name('about');
 
 Route::get('/blog', function () {
-    return view('blog');
+    $posts = Post::all();
+
+    return view('blog', compact('posts'));
 })->name('blog');
 
 Route::get('/contact', function () {
@@ -19,5 +29,7 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::get('/projects', function () {
-    return view('projects');
+    $projects = Project::all();
+
+    return view('projects', compact('projects'));
 })->name('projects');
