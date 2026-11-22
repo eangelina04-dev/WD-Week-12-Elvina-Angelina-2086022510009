@@ -94,18 +94,18 @@
         <section aria-labelledby="skills-title" class="border-t border-slate-300 dark:border-neutral-700 pt-12">
             <h2 id="skills-title" class="text-2xl font-bold text-blue-700 dark:text-blue-400">Skills</h2>
 
-            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                @foreach ($skills->groupBy('category') as $category => $items)
-                    <div>
-                        <h3 class="font-semibold">{{ $category }}</h3>
-                        <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
-                            @foreach ($items as $skill)
-                                <li>{{ $skill->name }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            </div>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach ($skills->groupBy('category') as $category => $items)
+                <div>
+                    <h3 class="font-semibold">{{ $category }}</h3>
+                    <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                        @foreach ($items as $skill)
+                            <li>{{ $skill['name'] }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        </div>
 
             </div>
         </section>

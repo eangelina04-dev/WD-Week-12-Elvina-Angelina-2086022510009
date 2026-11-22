@@ -51,8 +51,8 @@
                                     class="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-300">
                             </a>
                             <figcaption class="p-4 text-center">
-                                <h3 class="font-bold text-blue-700 dark:text-blue-400">{{ $item->title }}</h3>
-                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ $item->description }}</p>
+                                <h3 class="font-bold text-blue-700 dark:text-blue-400">{{ $item ['title'] }}</h3>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ $item['description'] }}</p>
                             </figcaption>
                         </figure>
                     </li>
