@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'title', 'subtitle', 'image', 'image_alt',
         'description', 'technologies', 'github_url', 'download_url',
