@@ -19,7 +19,7 @@ Route::get('/about', function () {
 })->name('about');
 
 Route::get('/blog', function () {
-    $posts = Post::all();
+    $posts = Post::with('user')->get();
 
     return view('blog', compact('posts'));
 })->name('blog');
