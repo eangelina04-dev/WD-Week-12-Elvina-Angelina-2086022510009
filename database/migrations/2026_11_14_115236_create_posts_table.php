@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained(
+                table: 'users',
+                indexName: 'posts_user_id_foreign'
+            );
             $table->string('title');
             $table->string('image');
             $table->string('image_alt');
